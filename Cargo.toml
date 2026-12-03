@@ -1,0 +1,61 @@
+[package]
+name = "mc-rs-nethernet"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "Batch-oriented server wrapper around the NetherNet transport for Minecraft: Bedrock Edition"
+repository = "https://github.com/vanquzie/mc-rs-nethernet"
+readme = "README.md"
+keywords = ["minecraft", "bedrock", "nethernet", "webrtc"]
+categories = ["network-programming", "games"]
+# Library crate consumed from git. An accidental `cargo publish` must fail
+# until the API is stable and the release process is decided.
+publish = false
+
+[lib]
+name = "mc_rs_nethernet"
+path = "src/lib.rs"
+
+[dependencies]
+nethernet = { git = "https://github.com/cinnabar-mc/nethernet", rev = "4e3252e392b713e1b8bae14ebeec5acf3c8c240f" }
+nethernet-tokio = { git = "https://github.com/cinnabar-mc/nethernet", rev = "4e3252e392b713e1b8bae14ebeec5acf3c8c240f" }
+bytes = "1"
+getrandom = "0.3"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "sync", "time", "rt", "macros", "fs", "io-util"] }
+tokio-util = "0.7"
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Android target: size and build time matter more than peak throughput.
+# When this crate is a path member of a larger workspace, the workspace root
+# profile wins and this table is ignored.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+
+# Cargo ignores the [patch] section of dependencies. Upstream pins these rtc
+# crates to its own fork; this crate must repeat the patch to build standalone,
+# and a consuming workspace root must repeat it again.
+[patch.crates-io]
+rtc = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-crypto = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-datachannel = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-dtls = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-ice = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-interceptor = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-media = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-mdns = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-rtcp = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-rtp = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-sctp = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-sdp = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-shared = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-srtp = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-stun = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }
+rtc-turn = { git = "https://github.com/cinnabar-mc/rtc", rev = "5a323bcfd10a399f603cb6212ab1efde7eb8e971" }

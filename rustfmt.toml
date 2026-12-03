@@ -1,0 +1,3 @@
+# No custom formatting options: the crate is formatted with `cargo fmt` and the
+# defaults, so `cargo fmt --check` in CI reproduces the same output anywhere.
+edition = "2024"

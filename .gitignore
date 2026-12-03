@@ -1,0 +1,18 @@
+# Build output
+/target/
+
+# Server signing identity: a private key must never be committed.
+*.pem
+
+# Local capture output from development harnesses.
+capture-fixtures/
+*.log
+
+# Editor state
+.vscode/
+.idea/
+*.swp
+
+# Library crate: consumers resolve their own versions.
+/Cargo.lock
+

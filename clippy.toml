@@ -1,0 +1,2 @@
+# Lowest toolchain the crate supports; clippy must not suggest newer APIs.
+msrv = "1.88"

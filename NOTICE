@@ -1,0 +1,27 @@
+mc-rs-netherlink
+Copyright 2026 vanquzie
+
+This crate is licensed under MIT OR Apache-2.0 (see LICENSE-MIT and
+LICENSE-APACHE).
+
+It depends on software from the Cinnabar project, used as pinned git
+dependencies and not vendored in this repository:
+
+  nethernet       https://github.com/cinnabar-mc/nethernet   Apache-2.0
+  nethernet-tokio https://github.com/cinnabar-mc/nethernet   Apache-2.0
+  rtc             https://github.com/cinnabar-mc/rtc         Apache-2.0
+
+Cinnabar NetherNet contributions
+Copyright 2026 Cinnabar contributors
+
+The Cinnabar fork is based on bedrock-crustaceans/nethernet. The original
+implementation is licensed under Apache-2.0; its license and notices remain in
+effect. Cinnabar contributors additionally license the copyrightable portions
+of their own contributions and modifications under the MIT license; that grant
+excludes pre-existing upstream code and other third-party material, which
+retain their original licenses and notices. The Apache-2.0 grant remains
+available and is not replaced by the MIT grant.
+
+The copies of those notices are retained here because this crate is built from
+and distributed with those dependencies linked in. They are not relicensed by
+this project.

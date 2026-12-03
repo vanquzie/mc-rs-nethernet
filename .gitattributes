@@ -1,0 +1,6 @@
+# Normalise line endings on commit so the tree is identical on every platform.
+* text=auto eol=lf
+
+# Captured protocol payloads are byte-exact; never touch them.
+*.bin binary
+*.pem binary
