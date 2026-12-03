@@ -68,5 +68,5 @@ pub use bytes::Bytes;
 pub use config::{Config, IdentitySource, TlsPaths};
 pub use error::{Error, Result};
 pub use nethernet_tokio::{PlayerInfo, ServerData};
-pub use peer::Peer;
+pub use peer::{Peer, SendHandle};
 pub use server::Server;

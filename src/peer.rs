@@ -9,6 +9,34 @@ use nethernet_tokio::{
     AcceptedSession, NetherError, PlayerInfo, Session, SessionReceiver, SessionSender,
 };
 
+/// A cloneable outbound handle for a peer.
+///
+/// [`Peer::recv`] takes `&mut self`, so a task that keeps reading cannot also
+/// keep the peer to send. A handle lets a second task send while the first
+/// drains the receiver; ordering is still preserved by the underlying channel.
+#[derive(Clone)]
+pub struct SendHandle {
+    inner: SessionSender,
+}
+
+impl SendHandle {
+    /// Sends one complete batch.
+    pub async fn send(&self, batch: Bytes) -> Result<()> {
+        self.inner.send(batch).await.map_err(Into::into)
+    }
+
+    /// Requests session closure.
+    pub fn close(&self) {
+        self.inner.start_close();
+    }
+}
+
+impl std::fmt::Debug for SendHandle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SendHandle").finish_non_exhaustive()
+    }
+}
+
 use crate::error::Result;
 
 /// A connected peer.
@@ -53,6 +81,13 @@ impl Peer {
     /// order. There is no implicit buffering or splitting.
     pub async fn send(&self, batch: Bytes) -> Result<()> {
         self.sender.send(batch).await.map_err(Into::into)
+    }
+
+    /// Returns a cloneable outbound handle, usable while the peer is read.
+    pub fn send_handle(&self) -> SendHandle {
+        SendHandle {
+            inner: self.sender.clone(),
+        }
     }
 
     /// Identity the peer presented during signaling, when it signed its offer.
